@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gramin HealthNet - Affordable Rural Healthcare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c7744, #4CAF50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #d4ffda;
+        }
+        
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .language-switcher:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .language-switcher i {
+            font-size: 18px;
+        }
+        
+        .language-switcher span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234CAF50" opacity="0.1"/><path d="M0 0L100 100" stroke="%234CAF50" stroke-width="2" opacity="0.2"/><path d="M100 0L0 100" stroke="%234CAF50" stroke-width="2" opacity="0.2"/></svg>');
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            color: #2c7744;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2c7744;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(44, 119, 68, 0.3);
+        }
+        
+        .btn:hover {
+            background: #225f36;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 119, 68, 0.4);
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #2c7744;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .problem-card i {
+            font-size: 40px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .problem-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .features {
+            background: #f9fbfa;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-card i {
+            font-size: 50px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .pricing-card.popular {
+            border-color: #4CAF50;
+            transform: scale(1.05);
+            position: relative;
+        }
+        
+        .pricing-card.popular::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4CAF50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .price {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2c7744;
+            margin-bottom: 20px;
+        }
+        
+        .price span {
+            font-size: 16px;
+            font-weight: 400;
+            color: #777;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .pricing-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .login-section {
+            background: #f9fbfa;
+        }
+        
+        .login-container {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-info {
+            flex: 1;
+            padding: 50px;
+            background: linear-gradient(to bottom right, #2c7744, #4CAF50);
+            color: white;
+        }
+        
+        .login-info h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .login-info ul {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .login-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .login-form {
+            flex: 1;
+            padding: 50px;
+        }
+        
+        .login-form h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+            outline: none;
+        }
+        
+        .password-requirements {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 13px;
+            display: none;
+        }
+        
+        .password-requirements ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        .password-requirements li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .password-requirements li.valid {
+            color: #2c7744;
+        }
+        
+        .password-requirements li.invalid {
+            color: #dc3545;
+        }
+        
+        .password-requirements i {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .forgot-password a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2c7744;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .login-btn:hover {
+            background: #225f36;
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .signup-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        footer {
+            background: #2c7744;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #d4ffda;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .login-container {
+                flex-direction: column;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1 data-lang="en">Gramin HealthNet</h1>
+                <h1 data-lang="ta" style="display: none;">கிராமீன் ஹெல்த்நெட்</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#problems" data-lang="en">Problems</a><a href="#problems" data-lang="ta" style="display: none;">சிக்கல்கள்</a></li>
+                    <li><a href="#solutions" data-lang="en">Solutions</a><a href="#solutions" data-lang="ta" style="display: none;">தீர்வுகள்</a></li>
+                    <li><a href="#features" data-lang="en">Features</a><a href="#features" data-lang="ta" style="display: none;">அம்சங்கள்</a></li>
+                    <li><a href="#pricing" data-lang="en">Pricing</a><a href="#pricing" data-lang="ta" style="display: none;">விலை நிர்ணயம்</a></li>
+                    <li><a href="#login" data-lang="en">Login</a><a href="#login" data-lang="ta" style="display: none;">உள்நுழைய</a></li>
+                    <li>
+                        <div class="language-switcher" id="languageSwitcher">
+                            <i class="fas fa-globe"></i>
+                            <span data-lang="en">தமிழ்</span>
+                            <span data-lang="ta" style="display: none;">English</span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 data-lang="en">Affordable Healthcare for Rural India</h2>
+            <h2 data-lang="ta" style="display: none;">கிராமப்புற இந்தியாவுக்கு மலிவு விலை சுகாதாரம்</h2>
+            <p data-lang="en">Connecting rural patients with qualified doctors through online consultations at just ₹49. Multilingual support, low bandwidth optimized, and accessible via SMS.</p>
+            <p data-lang="ta" style="display: none;">கிராமப்புற நோயாளிகளை தகுதிவாய்ந்த மருத்துவர்களுடன் ஆன்லைன் ஆலோசனைகள் மூலம் இணைக்கிறது வெறும் ₹49க்கு. பல மொழி ஆதரவு, குறைந்த பட்டைஅகலம் மற்றும் எஸ்எம்எஸ் மூலம் அணுகலாம்.</p>
+            <a href="#login" class="btn" data-lang="en">Get Started Today</a>
+            <a href="#login" class="btn" data-lang="ta" style="display: none;">இன்றே தொடங்குங்கள்</a>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="section" id="problems">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="en">Problems We're Solving</h2>
+                <h2 data-lang="ta" style="display: none;">நாம் தீர்க்கும் சிக்கல்கள்</h2>
+                <p data-lang="en">Addressing healthcare challenges in rural India through technology and innovation</p>
+                <p data-lang="ta" style="display: none;">தொழில்நுட்பம் மற்றும் புதுமை மூலம் கிராமப்புற இந்தியாவின் சுகாதார சவால்களை நிவர்த்தி செய்தல்</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3 data-lang="en">Lack of Access to Qualified Doctors</h3>
+                    <h3 data-lang="ta" style="display: none;">தகுதிவாய்ந்த மருத்துவர்களுக்கான அணுகல் இல்லாமை</h3>
+                    <p data-lang="en">Rural areas face a severe shortage of qualified medical professionals, with doctor-to-patient ratios often less than 1:1000.</p>
+                    <p data-lang="ta" style="display: none;">கிராமப்புற பகுதிகள் தகுதிவாய்ந்த மருத்துவ நிபுணர்களின் கடுமையான பற்றாக்குறையை எதிர்கொள்கின்றன, மருத்துவர்-நோயாளி விகிதம் பெரும்பாலும் 1:1000க்கும் குறைவாக உள்ளது.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-language"></i>
+                    <h3 data-lang="en">Language Barriers</h3>
+                    <h3 data-lang="ta" style="display: none;">மொழி தடைகள்</h3>
+                    <p data-lang="en">Most healthcare platforms only support English, creating barriers for non-English speaking populations in rural areas.</p>
+                    <p data-lang="ta" style="display: none;">பெரும்பாலான சுகாதார தளங்கள் ஆங்கிலத்தை மட்டுமே ஆதரிக்கின்றன, இது கிராமப்புற பகுதிகளில் ஆங்கிலம் அறியாத மக்களுக்கு தடைகளை உருவாக்குகிறது.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3 data-lang="en">High Consultation Costs</h3>
+                    <h3 data-lang="ta" style="display: none;">அதிக ஆலோசனை செலவுகள்</h3>
+                    <p data-lang="en">Existing telemedicine platforms charge ₹200-600 per consultation, which is unaffordable for many rural families.</p>
+                    <p data-lang="ta" style="display: none;">உள்ளாட்சி டெலிமெடிசின் தளங்கள் ஒரு ஆலோசனைக்கு ₹200-600 வசூலிக்கின்றன, இது பல கிராமப்புற குடும்பங்களுக்கு வாங்க முடியாதது.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="section features" id="solutions">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="en">Our Solutions</h2>
+                <h2 data-lang="ta" style="display: none;">எங்கள் தீர்வுகள்</h2>
+                <p data-lang="en">Innovative approaches to make healthcare accessible and affordable for rural communities</p>
+                <p data-lang="ta" style="display: none;">கிராமப்புற சமூகங்களுக்கு சுகாதாரம் அணுகக்கூடியதாகவும் மலிவுவிலையாகவும் மாற்ற புதுமையான அணுகுமுறைகள்</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3 data-lang="en">Mobile App & SMS Booking</h3>
+                    <h3 data-lang="ta" style="display: none;">மொபைல் ஆப் & எஸ்எம்எஸ் புகிங்</h3>
+                    <p data-lang="en">App works in low-bandwidth areas with SMS-based booking for areas with poor internet connectivity.</p>
+                    <p data-lang="ta" style="display: none;">குறைந்த இணைய இணைப்பு உள்ள பகுதிகளுக்கு எஸ்எம்எஸ்-அடிப்படையிலான பதிவுடன் குறைந்த பட்டைஅகல பகுதிகளில் ஆப் வேலை செய்கிறது.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments"></i>
+                    <h3 data-lang="en">Multilingual Support</h3>
+                    <h3 data-lang="ta" style="display: none;">பல மொழி ஆதரவு</h3>
+                    <p data-lang="en">Interface available in English and regional languages with local language support for symptom checker.</p>
+                    <p data-lang="ta" style="display: none;">அறிகுறி சரிபார்ப்புக்கான உள்ளூர் மொழி ஆதரவுடன் ஆங்கிலம் மற்றும் பிராந்திய மொழிகளில் இடைமுகம் கிடைக்கும்.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-video"></i>
+                    <h3 data-lang="en">Video & Chat Consultations</h3>
+                    <h3 data-lang="ta" style="display: none;">வீடியோ & அரட்டை ஆலோசனைகள்</h3>
+                    <p data-lang="en">Connect with verified MBBS/BHMS doctors through secure video calls or chat from the comfort of your home.</p>
+                    <p data-lang="ta" style="display: none;">உங்கள் வீட்டின் ஆறுதலிலிருந்து பாதுகாப்பான வீடியோ அழைப்புகள் அல்லது அரட்டை மூலம் சரிபார்க்கப்பட்ட MBBS/BHMS மருத்துவர்களுடன் இணைக்கவும்.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="en">Our Features</h2>
+                <h2 data-lang="ta" style="display: none;">எங்கள் அம்சங்கள்</h2>
+                <p data-lang="en">Comprehensive healthcare platform designed specifically for rural India</p>
+                <p data-lang="ta" style="display: none;">கிராமப்புற இந்தியாவிற்காக குறிப்பாக வடிவமைக்கப்பட்ட முழுமையான சுகாதார தளம்</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-prescription"></i>
+                    <h3 data-lang="en">E-Prescriptions</h3>
+                    <h3 data-lang="ta" style="display: none;">மின்னணு மருந்துப்பதிவுகள்</h3>
+                    <p data-lang="en">Doctors can send digital prescriptions directly to your app and affiliated local pharmacies.</p>
+                    <p data-lang="ta" style="display: none;">மருத்துவர்கள் டிஜிட்டல் மருந்துப்பதிவுகளை நேரடியாக உங்கள் ஆப் மற்றும் இணைந்த உள்ளூர் மருந்தகங்களுக்கு அனுப்ப முடியும்.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-medical"></i>
+                    <h3 data-lang="en">Digital Health Records</h3>
+                    <h3 data-lang="ta" style="display: none;">டிஜிட்டல் சுகாதார பதிவுகள்</h3>
+                    <p data-lang="en">Secure cloud storage for all your medical records, easily accessible for future consultations.</p>
+                    <p data-lang="ta" style="display: none;">எதிர்கால ஆலோசனைகளுக்கு எளிதில் அணுகக்கூடிய உங்கள் அனைத்து மருத்துவ பதிவுகளுக்கும் பாதுகாப்பான கிளவுட் சேமிப்பு.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-sms"></i>
+                    <h3 data-lang="en">SMS Notifications</h3>
+                    <h3 data-lang="ta" style="display: none;">எஸ்எம்எஸ் அறிவிப்புகள்</h3>
+                    <p data-lang="en">Receive appointment reminders and health tips via SMS for users without smartphones.</p>
+                    <p data-lang="ta" style="display: none;">ஸ்மார்ட்போன் இல்லாத பயனர்களுக்கு எஸ்எம்எஸ் மூலம் நியமன நினைவூட்டல்கள் மற்றும் சுகாதார உதவிக்குறிப்புகளைப் பெறுங்கள்.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section features" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="en">Affordable Pricing</h2>
+                <h2 data-lang="ta" style="display: none;">மலிவு விலை நிர்ணயம்</h2>
+                <p data-lang="en">Quality healthcare at prices accessible to rural communities</p>
+                <p data-lang="ta" style="display: none;">கிராமப்புற சமூகங்களுக்கு அணுகக்கூடிய விலைகளில் தரமான சுகாதாரம்</p>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3 data-lang="en">Basic Consultation</h3>
+                    <h3 data-lang="ta" style="display: none;">அடிப்படை ஆலோசனை</h3>
+                    <div class="price">₹49 <span data-lang="en">/consultation</span><span data-lang="ta" style="display: none;">/ஆலோசனை</span></div>
+                    <ul class="pricing-features">
+                        <li data-lang="en">Chat consultation with verified doctors</li>
+                        <li data-lang="ta" style="display: none;">சரிபார்க்கப்பட்ட மருத்துவர்களுடன் அரட்டை ஆலோசனை</li>
+                        <li data-lang="en">48-hour response time</li>
+                        <li data-lang="ta" style="display: none;">48-மணி நேர பதில் நேரம்</li>
+                        <li data-lang="en">Basic e-prescription</li>
+                        <li data-lang="ta" style="display: none;">அடிப்படை மின்னணு மருந்துப்பதிவு</li>
+                        <li data-lang="en">Multilingual support</li>
+                        <li data-lang="ta" style="display: none;">பல மொழி ஆதரவு</li>
+                    </ul>
+                    <a href="#login" class="btn" data-lang="en">Get Started</a>
+                    <a href="#login" class="btn" data-lang="ta" style="display: none;">தொடங்குங்கள்</a>
+                </div>
+                <div class="pricing-card popular">
+                    <h3 data-lang="en">Video Consultation</h3>
+                    <h3 data-lang="ta" style="display: none;">வீடியோ ஆலோசனை</h3>
+                    <div class="price">₹99 <span data-lang="en">/consultation</span><span data-lang="ta" style="display: none;">/ஆலோچனை</span></div>
+                    <ul class="pricing-features">
+                        <li data-lang="en">15-min video consultation</li>
+                        <li data-lang="ta" style="display: none;">15-நிமிட வீடியோ ஆலோசனை</li>
+                        <li data-lang="en">Instant connection</li>
+                        <li data-lang="ta" style="display: none;">உடனடி இணைப்பு</li>
+                        <li data-lang="en">Detailed e-prescription</li>
+                        <li data-lang="ta" style="display: none;">விரிவான மின்னணு மருந்துப்பதிவு</li>
+                        <li data-lang="en">Health record storage</li>
+                        <li data-lang="ta" style="display: none;">சுகாதார பதிவு சேமிப்பு</li>
+                        <li data-lang="en">Multilingual support</li>
+                        <li data-lang="ta" style="display: none;">பல மொழி ஆதரவு</li>
+                    </ul>
+                    <a href="#login" class="btn" data-lang="en">Get Started</a>
+                    <a href="#login" class="btn" data-lang="ta" style="display: none;">தொடங்குங்கள்</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 data-lang="en">Family Plan</h3>
+                    <h3 data-lang="ta" style="display: none;">குடும்ப திட்டம்</h3>
+                    <div class="price">₹199 <span data-lang="en">/month</span><span data-lang="ta" style="display: none;">/மாதம்</span></div>
+                    <ul class="pricing-features">
+                        <li data-lang="en">5 family members</li>
+                        <li data-lang="ta" style="display: none;">5 குடும்ப உறுப்பினர்கள்</li>
+                        <li data-lang="en">Unlimited chat consultations</li>
+                        <li data-lang="ta" style="display: none;">அவரம்பற்ற அரட்டை ஆலோசனைகள்</li>
+                        <li data-lang="en">2 video consultations per month</li>
+                        <li data-lang="ta" style="display: none;">மாதத்திற்கு 2 வீடியோ ஆலோசனைகள்</li>
+                        <li data-lang="en">Priority support</li>
+                        <li data-lang="ta" style="display: none;">முன்னுரிமை ஆதரவு</li>
+                        <li data-lang="en">Health records for all members</li>
+                        <li data-lang="ta" style="display: none;">அனைத்து உறுப்பினர்களுக்கும் சுகாதார பதிவுகள்</li>
+                    </ul>
+                    <a href="#login" class="btn" data-lang="en">Get Started</a>
+                    <a href="#login" class="btn" data-lang="ta" style="display: none;">தொடங்குங்கள்</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section class="section login-section" id="login">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="en">Login to Your Account</h2>
+                <h2 data-lang="ta" style="display: none;">உங்கள் கணக்கில் உள்நுழைக</h2>
+                <p data-lang="en">Access your health records, book consultations, and connect with doctors</p>
+                <p data-lang="ta" style="display: none;">உங்கள் சுகாதார பதிவுகளை அணுகவும், ஆலோசனைகளை பதிவு செய்யவும் மற்றும் மருத்துவர்களுடன் இணைக்கவும்</p>
+            </div>
+            <div class="login-container">
+                <div class="login-info">
+                    <h2 data-lang="en">Why Join Gramin HealthNet?</h2>
+                    <h2 data-lang="ta" style="display: none;">ஏன் கிராமீன் ஹெல்த்நெட்டில் சேர வேண்டும்?</h2>
+                    <p data-lang="en">Access affordable healthcare from qualified doctors regardless of your location.</p>
+                    <p data-lang="ta" style="display: none;">உங்கள் இருப்பிடம் எங்கிருந்தாலும் தகுதிவாய்ந்த மருத்துவர்களிடமிருந்து மலிவு விலை சுகாதாரத்தை அணுகவும்.</p>
+                    <ul>
+                                              <li><i class="fas fa-check-circle"></i> <span data-lang="en">Verified MBBS/BHMS doctors</span><span data-lang="ta" style="display: none;">சரிபார்க்கப்பட்ட MBBS/BHMS மருத்துவர்கள்</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-lang="en">Available in local languages</span><span data-lang="ta" style="display: none;">உள்ளூர் மொழிகளில் கிடைக்கும்</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-lang="en">Works with low internet</span><span data-lang="ta" style="display: none;">குறைந்த இணையத்தில் வேலை செய்யும்</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-lang="en">Secure health records</span><span data-lang="ta" style="display: none;">பாதுகாப்பான சுகாதார பதிவுகள்</span></li>
+                    </ul>
+                </div>
+                <div class="login-form">
+                    <h2 data-lang="en">Sign In</h2>
+                    <h2 data-lang="ta" style="display: none;">உள்நுழைக</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="phone" data-lang="en">Phone Number</label>
+                            <label for="phone" data-lang="ta" style="display: none;">தொலைபேசி எண்</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" data-lang="en">Password</label>
+                            <label for="password" data-lang="ta" style="display: none;">கடவுச்சொல்</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <div class="password-requirements" id="passwordRequirements">
+                                <ul>
+                                    <li class="invalid" id="lengthReq"><i class="fas fa-times-circle"></i> <span data-lang="en">At least 8 characters</span><span data-lang="ta" style="display: none;">குறைந்தது 8 எழுத்துகள்</span></li>
+                                    <li class="invalid" id="numberReq"><i class="fas fa-times-circle"></i> <span data-lang="en">Contains a number</span><span data-lang="ta" style="display: none;">ஒரு எண்ணைக் கொண்டுள்ளது</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="#" data-lang="en">Forgot Password?</a>
+                            <a href="#" data-lang="ta" style="display: none;">கடவுச்சொல் மறந்துவிட்டதா?</a>
+                        </div>
+                        <button type="submit" class="login-btn" data-lang="en">Login</button>
+                        <button type="submit" class="login-btn" data-lang="ta" style="display: none;">உள்நுழைக</button>
+                    </form>
+                    <div class="signup-link">
+                        <p data-lang="en">Don't have an account? <a href="#">Sign up</a></p>
+                        <p data-lang="ta" style="display: none;">கணக்கு இல்லையா? <a href="#">பதிவு செய்க</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-lang="en">Gramin HealthNet</h3>
+                    <h3 data-lang="ta" style="display: none;">கிராமீன் ஹெல்த்நெட்</h3>
+                    <p data-lang="en">Making healthcare accessible and affordable for rural India through technology and innovation.</p>
+                    <p data-lang="ta" style="display: none;">தொழில்நுட்பம் மற்றும் புதுமை மூலம் கிராமப்புற இந்தியாவிற்கு சுகாதாரம் அணுகக்கூடியதாகவும் மலிவுவிலையாகவும் மாற்றுதல்.</p>
+                </div>
+                <div class="footer-column">
+                    <h3 data-lang="en">Quick Links</h3>
+                    <h3 data-lang="ta" style="display: none;">விரைவு இணைப்புகள்</h3>
+                    <ul>
+                        <li><a href="#problems" data-lang="en">Problems</a><a href="#problems" data-lang="ta" style="display: none;">சிக்கல்கள்</a></li>
+                        <li><a href="#solutions" data-lang="en">Solutions</a><a href="#solutions" data-lang="ta" style="display: none;">தீர்வுகள்</a></li>
+                        <li><a href="#features" data-lang="en">Features</a><a href="#features" data-lang="ta" style="display: none;">அம்சங்கள்</a></li>
+                        <li><a href="#pricing" data-lang="en">Pricing</a><a href="#pricing" data-lang="ta" style="display: none;">விலை நிர்ணயம்</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-lang="en">Contact Us</h3>
+                    <h3 data-lang="ta" style="display: none;">எங்களை தொடர்பு கொள்ள</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> <a href="tel:6382589465">+91 6382589465</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:graminhealthnet@gmail.com">graminhealthnet@gmail.com</a></li>
+                       
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Gramin HealthNet. <span data-lang="en">All rights reserved.</span><span data-lang="ta" style="display: none;">அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching functionality
+        document.getElementById('languageSwitcher').addEventListener('click', function() {
+            const englishElements = document.querySelectorAll('[data-lang="en"]');
+            const tamilElements = document.querySelectorAll('[data-lang="ta"]');
+            
+            // Check current state by looking at first element
+            const isEnglishVisible = englishElements[0].style.display !== 'none';
+            
+            if (isEnglishVisible) {
+                // Switch to Tamil
+                englishElements.forEach(el => el.style.display = 'none');
+                tamilElements.forEach(el => el.style.display = '');
+            } else {
+                // Switch to English
+                tamilElements.forEach(el => el.style.display = 'none');
+                englishElements.forEach(el => el.style.display = '');
+            }
+        });
+
+        // Password validation functionality
+        const passwordInput = document.getElementById('password');
+        const passwordRequirements = document.getElementById('passwordRequirements');
+        const lengthReq = document.getElementById('lengthReq');
+        const numberReq = document.getElementById('numberReq');
+
+        passwordInput.addEventListener('focus', function() {
+            passwordRequirements.style.display = 'block';
+        });
+
+        passwordInput.addEventListener('blur', function() {
+            passwordRequirements.style.display = 'none';
+        });
+
+        passwordInput.addEventListener('input', function() {
+            const password = passwordInput.value;
+            
+            // Validate length
+            if (password.length >= 8) {
+                lengthReq.classList.remove('invalid');
+                lengthReq.classList.add('valid');
+                lengthReq.innerHTML = '<i class="fas fa-check-circle"></i> <span data-lang="en">At least 8 characters</span><span data-lang="ta" style="display: none;">குறைந்தது 8 எழுத்துகள்</span>';
+            } else {
+                lengthReq.classList.remove('valid');
+                lengthReq.classList.add('invalid');
+                lengthReq.innerHTML = '<i class="fas fa-times-circle"></i> <span data-lang="en">At least 8 characters</span><span data-lang="ta" style="display: none;">குறைந்தது 8 எழுத்துகள்</span>';
+            }
+            
+            // Validate number
+            if (/\d/.test(password)) {
+                numberReq.classList.remove('invalid');
+                numberReq.classList.add('valid');
+                numberReq.innerHTML = '<i class="fas fa-check-circle"></i> <span data-lang="en">Contains a number</span><span data-lang="ta" style="display: none;">ஒரு எண்ணைக் கொண்டுள்ளது</span>';
+            } else {
+                numberReq.classList.remove('valid');
+                numberReq.classList.add('invalid');
+                numberReq.innerHTML = '<i class="fas fa-times-circle"></i> <span data-lang="en">Contains a number</span><span data-lang="ta" style="display: none;">ஒரு எண்ணைக் கொண்டுள்ளது</span>';
+            }
+        });
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login functionality would be implemented here with backend connection.');
+        });
+    </script>
+</body>
+</html>
+                    
